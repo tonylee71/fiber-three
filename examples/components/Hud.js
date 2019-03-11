@@ -19,13 +19,12 @@ function Main({ camera }) {
       <effectComposer ref={composer} args={[gl]}>
         {scene.current && (
           <>
-            <renderPass name="passes" args={[scene.current, camera]} />
+            <renderPass name="passes" scene={scene.current} camera={camera} />
             <waterPass name="passes" factor={1} />
             <shaderPass
               name="passes"
               args={[FXAAShader]}
-              material-uniforms-resolution-value-x={1 / size.width}
-              material-uniforms-resolution-value-y={1 / size.height}
+              material-uniforms-resolution-value={[1 / size.width, 1 / size.height]}
               renderToScreen
             />
           </>
